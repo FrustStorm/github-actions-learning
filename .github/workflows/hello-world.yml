@@ -35,4 +35,6 @@ jobs:
         run: echo "✅ Workflow completed successfully!"
       
       - name: Access secret
-        run:  echo "Secret length: ${#{{ secrets.TEST_SECRET }}}" 
+        env:
+          my_secret: ${{secrets.TEST_SCORE}}
+        run: echo "secret length: ${#my_secret}"
